@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 export default function Reveal({
   from = "left", delay = 0, className = "", children,
-}: { from?: "left" | "right"; delay?: number; className?: string; children: React.ReactNode }) {
+}: { from?: "left" | "right" | "up"; delay?: number; className?: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {

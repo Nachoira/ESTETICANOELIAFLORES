@@ -5,7 +5,7 @@ import { llamar, useDatos } from "../../datos";
 import { Btn, Campo, Card, Titulo, inp, peso } from "../../ui";
 
 interface Cfg {
-  negocio: { nombre: string; whatsapp: string };
+  negocio: { nombre: string; whatsapp: string; direccion: string; horarios: string; instagram: string; facebook: string; mapa: string; sobre: string; cargo: string; presentacion: string; foto: string; resenasUrl: string };
   transferencia: { alias: string; cbu: string; titular: string; sena_monto: number | null };
   agenda: { intervalo_min: number; anticipacion_horas: number; dias_hacia_adelante: number };
   plantillas: Record<string, string>;
@@ -38,7 +38,7 @@ export default function Config() {
     if (!c) return;
     setEnv(true); setErr("");
     const r = await llamar("/api/admin/config", "PUT", {
-      negocio: { nombre: c.negocio.nombre, whatsapp: wsp },
+      negocio: { ...c.negocio, whatsapp: wsp },
       transferencia: { ...c.transferencia, sena_monto: Number(sena) || null },
       agenda: c.agenda, plantillas: c.plantillas,
     });
@@ -71,6 +71,27 @@ export default function Config() {
           <Campo label="CBU / CVU"><input className={inp} inputMode="numeric" value={c.transferencia.cbu} maxLength={22} onChange={(e) => set((p) => ({ ...p, transferencia: { ...p.transferencia, cbu: e.target.value.replace(/\D/g, "") } }))} /></Campo>
           <Campo label="Titular"><input className={inp} value={c.transferencia.titular} maxLength={80} onChange={(e) => set((p) => ({ ...p, transferencia: { ...p.transferencia, titular: e.target.value } }))} /></Campo>
           <p className="text-xs text-slate-400">La clienta ve estos datos al pedir el turno. {Number(sena) ? `Seña actual: ${peso(Number(sena))}. Al marcar "comprobante recibido" en un turno, la seña se registra sola como pago en su cuenta.` : "Sin monto de seña: no se registra ningún pago automático."}</p>
+        </Card>
+        <Card className="space-y-4 p-5 lg:col-span-2">
+          <h2 className="font-display text-2xl font-semibold">Datos que se muestran en la web</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Campo label="Dirección"><input className={inp} value={c.negocio.direccion} maxLength={120} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, direccion: e.target.value } }))} placeholder="Calle 123, Concepción" /></Campo>
+            <Campo label="Horarios (texto)"><input className={inp} value={c.negocio.horarios} maxLength={120} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, horarios: e.target.value } }))} placeholder="Lunes a viernes de 9 a 19 hs" /></Campo>
+            <Campo label="Instagram" hint="Usuario (@…) o link del perfil"><input className={inp} value={c.negocio.instagram} maxLength={100} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, instagram: e.target.value } }))} /></Campo>
+            <Campo label="Facebook" hint="Link completo de la página"><input className={inp} value={c.negocio.facebook} maxLength={150} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, facebook: e.target.value } }))} /></Campo>
+          </div>
+          <Campo label="Mapa de Google" hint="En Google Maps: Compartir → Insertar un mapa → Copiar HTML. Pegalo acá."><textarea className={`${inp} h-20 resize-none`} value={c.negocio.mapa} maxLength={800} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, mapa: e.target.value } }))} /></Campo>
+          <Campo label="Texto de la sección Nosotros" hint="Quiénes son y cómo trabajan. Si lo dejás vacío se muestra un texto general."><textarea className={`${inp} h-28 resize-none`} value={c.negocio.sobre} maxLength={800} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, sobre: e.target.value } }))} /></Campo>
+          <p className="text-xs text-slate-400">Los cambios en la web se ven en 1 minuto aproximadamente. Lo que dejes vacío no se muestra.</p>
+        </Card>
+        <Card className="space-y-4 p-5 lg:col-span-2">
+          <h2 className="font-display text-2xl font-semibold">Presentación de Noelia en la web</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Campo label="Cargo o título" hint="Ej. Esteticista profesional"><input className={inp} value={c.negocio.cargo} maxLength={60} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, cargo: e.target.value } }))} /></Campo>
+            <Campo label="Foto" hint="Ruta del archivo en la carpeta images (la sube Nacho). Vacío = se muestra el logo."><input className={inp} value={c.negocio.foto} maxLength={120} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, foto: e.target.value } }))} placeholder="/images/web/noelia.jpg" /></Campo>
+          </div>
+          <Campo label="Texto de presentación" hint="Quién es, su experiencia y cómo atiende. Si lo dejás vacío se muestra un texto breve general."><textarea className={`${inp} h-32 resize-none`} value={c.negocio.presentacion} maxLength={900} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, presentacion: e.target.value } }))} /></Campo>
+          <Campo label="Link para dejar reseñas en Google" hint="Opcional. Si lo cargás, aparece el botón “Dejá tu opinión” en la sección de reseñas."><input className={inp} value={c.negocio.resenasUrl} maxLength={200} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, resenasUrl: e.target.value } }))} placeholder="https://g.page/r/…" /></Campo>
         </Card>
         <Card className="space-y-4 p-5 lg:col-span-2">
           <h2 className="font-display text-2xl font-semibold">Reglas de la agenda</h2>

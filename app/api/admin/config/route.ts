@@ -16,7 +16,11 @@ export async function GET(req: Request) {
   ]);
   const v = Object.fromEntries(c.rows.map((x) => [x.clave, x.valor])) as Record<string, any>;
   return Response.json({
-    negocio: { nombre: v.negocio?.nombre ?? "", whatsapp: v.negocio?.whatsapp ?? "" },
+    negocio: {
+      nombre: v.negocio?.nombre ?? "", whatsapp: v.negocio?.whatsapp ?? "", direccion: v.negocio?.direccion ?? "", horarios: v.negocio?.horarios ?? "",
+      instagram: v.negocio?.instagram ?? "", facebook: v.negocio?.facebook ?? "", mapa: v.negocio?.mapa ?? "", sobre: v.negocio?.sobre ?? "",
+      cargo: v.negocio?.cargo ?? "", presentacion: v.negocio?.presentacion ?? "", foto: v.negocio?.foto ?? "", resenasUrl: v.negocio?.resenasUrl ?? "",
+    },
     transferencia: { alias: v.transferencia?.alias ?? "", cbu: v.transferencia?.cbu ?? "", titular: v.transferencia?.titular ?? "", sena_monto: v.transferencia?.sena_monto ?? null },
     agenda: { intervalo_min: v.agenda?.intervalo_min ?? 30, anticipacion_horas: v.agenda?.anticipacion_horas ?? 2, dias_hacia_adelante: v.agenda?.dias_hacia_adelante ?? 60 },
     plantillas: Object.fromEntries(p.rows.map((x) => [x.clave, x.texto])),
@@ -47,7 +51,43 @@ export async function PUT(req: Request) {
         if (!n) throw new HttpError(400, "WhatsApp inválido: con código de área, sin 0 ni 15 (ej. 3811234567).");
         whatsapp = n;
       }
-      return { nombre: texto(negocio.nombre, "El nombre del centro", 2, 80), whatsapp };
+      const o: Record<string, string> = { nombre: texto(negocio.nombre, "El nombre del centro", 2, 80), whatsapp };
+      // Datos de la web: solo se tocan los que llegan en el pedido.
+      if ("direccion" in negocio) o.direccion = textoOpc(negocio.direccion, "La dirección", 120) ?? "";
+      if ("horarios" in negocio) o.horarios = textoOpc(negocio.horarios, "Los horarios", 120) ?? "";
+      if ("sobre" in negocio) o.sobre = textoOpc(negocio.sobre, "El texto de Nosotros", 800) ?? "";
+      if ("cargo" in negocio) o.cargo = textoOpc(negocio.cargo, "El cargo", 60) ?? "";
+      if ("presentacion" in negocio) o.presentacion = textoOpc(negocio.presentacion, "La presentación", 900) ?? "";
+      if ("foto" in negocio) {
+        const f = String(negocio.foto ?? "").trim();
+        if (f && !/^\/images\/[A-Za-z0-9._\/-]{1,100}\.(jpe?g|png|webp)$/i.test(f) || f.includes("..")) throw new HttpError(400, "La foto: poné la ruta del archivo dentro de la carpeta images (ej. /images/web/noelia.jpg).");
+        o.foto = f;
+      }
+      if ("resenasUrl" in negocio) {
+        const u = String(negocio.resenasUrl ?? "").trim();
+        if (u && !/^https:\/\/(www\.)?(google\.com|g\.page|maps\.app\.goo\.gl|g\.co|goo\.gl)\/[^\s"<>]*$/i.test(u)) throw new HttpError(400, "Reseñas de Google: pegá el link de Google (google.com, g.page o maps.app.goo.gl).");
+        o.resenasUrl = u;
+      }
+      if ("instagram" in negocio) {
+        const i = String(negocio.instagram ?? "").trim();
+        if (!i) o.instagram = "";
+        else if (/^https:\/\/(www\.)?instagram\.com\/[^\s]+$/i.test(i)) o.instagram = i;
+        else if (/^@?[A-Za-z0-9._]{1,30}$/.test(i)) o.instagram = `https://instagram.com/${i.replace(/^@/, "")}`;
+        else throw new HttpError(400, "Instagram: poné el usuario (ej. @noelia.estetica) o el link de tu perfil.");
+      }
+      if ("facebook" in negocio) {
+        const f = String(negocio.facebook ?? "").trim();
+        if (f && !/^https:\/\/((www|m)\.)?(facebook|fb)\.com\/[^\s]+$/i.test(f)) throw new HttpError(400, "Facebook: pegá el link completo de la página (https://facebook.com/…).");
+        o.facebook = f;
+      }
+      if ("mapa" in negocio) {
+        // Acepta el código completo de Google Maps (<iframe …>) o solo el link del mapa.
+        const m0 = String(negocio.mapa ?? "").trim();
+        const m = (/src="([^"]+)"/.exec(m0)?.[1] ?? m0).replace(/&amp;/g, "&");
+        if (m && !/^https:\/\/www\.google\.com\/maps\/embed\?[^\s"<>]+$/.test(m)) throw new HttpError(400, "Mapa: en Google Maps usá Compartir → Insertar un mapa y pegá el código.");
+        o.mapa = m;
+      }
+      return o;
     })();
 
     const tOut = trans && (() => {

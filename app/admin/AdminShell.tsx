@@ -16,6 +16,7 @@ const NAV: { href: string; n: string; t: string; roles: RolU[] }[] = [
   { href: "/admin/cuentas", n: "cuentas", t: "Cuentas corrientes", roles: GESTION },
   { href: "/admin/servicios", n: "servicios", t: "Servicios", roles: GESTION },
   { href: "/admin/promos", n: "promos", t: "Promos", roles: GESTION },
+  { href: "/admin/resenas", n: "promos", t: "Reseñas", roles: GESTION },
   { href: "/admin/horarios", n: "horarios", t: "Horarios y bloqueos", roles: GESTION },
   { href: "/admin/config", n: "config", t: "Configuración", roles: GESTION },
   { href: "/admin/usuarios", n: "clientas", t: "Usuarios", roles: ["superadmin"] },

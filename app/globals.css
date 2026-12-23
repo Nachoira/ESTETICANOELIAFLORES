@@ -13,6 +13,7 @@ body { background: linear-gradient(180deg, #f6fbfb 0%, #ffffff 40%); color: #0F2
 .rv { opacity: 0; transition: transform 1s cubic-bezier(.2,.7,.2,1), opacity 1s ease; }
 .rv-left { transform: translateX(-90px); }
 .rv-right { transform: translateX(90px); }
+.rv-up { transform: translateY(46px); }
 .rv.in { opacity: 1; transform: none; }
 .hero-rv { transition-delay: 1900ms !important; }
 .intro-skip .hero-rv { transition-delay: 0ms !important; }
@@ -23,3 +24,11 @@ body { background: linear-gradient(180deg, #f6fbfb 0%, #ffffff 40%); color: #0F2
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; }
   .rv { opacity: 1 !important; transform: none !important; } }
+
+/* Home: cada sección ocupa la pantalla y el scroll "encastra" en ella */
+.snap-sec { scroll-snap-align: start; min-height: 100svh; }
+html.snap-home { scroll-snap-type: y proximity; }
+@media (min-width: 1024px) and (min-height: 700px) { html.snap-home { scroll-snap-type: y mandatory; } }
+.ken { animation: ken 24s ease-in-out infinite alternate; transform-origin: 70% 50%; }
+@keyframes ken { from { transform: scale(1); } to { transform: scale(1.08); } }
+.sin-barra { scrollbar-width: none; } .sin-barra::-webkit-scrollbar { display: none; }

@@ -2,12 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── PALETA DE LA MARCA ─── Para cambiar el color de todo el sitio, editá solo estos valores (R G B). ─── */
+:root {
+  --deep: 10 46 36;          /* verde más oscuro: fondos oscuros, pie */
+  --brand-dark: 15 74 58;    /* verde oscuro */
+  --brand: 22 114 85;        /* verde principal: botones, títulos, detalles */
+  --accent: 47 168 119;      /* verde claro de los botones destacados */
+  --accent-dark: 37 145 95;  /* el mismo, al pasar el mouse */
+  --accent-light: 143 227 189; /* detalles claros sobre fondo oscuro */
+  --mint: 228 244 236;       /* fondo suave */
+  --mint-soft: 242 250 246;  /* fondo muy suave de secciones */
+}
+
+
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; touch-action: pan-x pan-y; }
 /* iOS hace zoom al enfocar campos con letra menor a 16px */
 input, select, textarea { font-size: 16px !important; }
 html, body { overflow-x: clip; }
 body { background: linear-gradient(180deg, #f6fbfb 0%, #ffffff 40%); color: #0F2233; }
-:focus-visible { outline: 3px solid #03757D; outline-offset: 2px; }
+:focus-visible { outline: 3px solid rgb(var(--brand)); outline-offset: 2px; }
 .hero-img { animation: heroIn 1.2s ease-out both; }
 @keyframes heroIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
 .rv { opacity: 0; transition: transform 1s cubic-bezier(.2,.7,.2,1), opacity 1s ease; }

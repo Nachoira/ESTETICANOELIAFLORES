@@ -15,7 +15,7 @@ export default function Puntos({ items }: { items: { id: string; t: string }[] }
       {items.map((i) => (
         <a key={i.id} href={`#${i.id}`} aria-label={i.t} aria-current={activo === i.id} className="group relative flex items-center justify-end">
           <span className="pointer-events-none absolute right-6 whitespace-nowrap rounded-full bg-ink/85 px-3 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">{i.t}</span>
-          <span className={`block rounded-full ring-1 ring-white/80 transition-all duration-300 ${activo === i.id ? "h-3.5 w-3.5 bg-[#12A5A0]" : "h-2.5 w-2.5 bg-white/40 group-hover:bg-white/80"}`} />
+          <span className={`block rounded-full ring-1 ring-white/80 transition-all duration-300 ${activo === i.id ? "h-3.5 w-3.5 bg-accent" : "h-2.5 w-2.5 bg-white/40 group-hover:bg-white/80"}`} />
         </a>
       ))}
     </nav>

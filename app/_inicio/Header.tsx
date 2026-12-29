@@ -38,7 +38,7 @@ export default function Header({ items, nombre, base = "" }: { items: { id: stri
         </div>
       </header>
       {abierto && (
-        <div role="dialog" aria-modal="true" aria-label="Menú" className="fixed inset-0 z-50 flex flex-col bg-[#012f33] px-7 pb-10 pt-4 text-white" style={{ animation: "fadeUp .25s ease-out" }}>
+        <div role="dialog" aria-modal="true" aria-label="Menú" className="fixed inset-0 z-50 flex flex-col bg-deep px-7 pb-10 pt-4 text-white" style={{ animation: "fadeUp .25s ease-out" }}>
           <div className="flex items-center justify-between">
             <img src="/logo.png" alt="" className="h-11 w-auto brightness-0 invert" />
             <button onClick={() => setAbierto(false)} aria-label="Cerrar menú" className="grid h-11 w-11 place-items-center rounded-full"><IcoCerrar className="h-7 w-7" /></button>
@@ -46,7 +46,7 @@ export default function Header({ items, nombre, base = "" }: { items: { id: stri
           <nav className="mt-10 flex flex-1 flex-col justify-center gap-2" aria-label="Móvil">
             {items.map((i) => <a key={i.id} href={`${base}#${i.id}`} onClick={() => setAbierto(false)} className="border-b border-white/10 py-4 font-display text-4xl font-medium">{i.t}</a>)}
           </nav>
-          <a href="/turnos" className="mt-6 rounded-full bg-[#12A5A0] py-4 text-center text-sm font-semibold uppercase tracking-[0.18em]">Reservar turno</a>
+          <a href="/turnos" className="mt-6 rounded-full bg-accent py-4 text-center text-sm font-semibold uppercase tracking-[0.18em]">Reservar turno</a>
         </div>
       )}
     </>

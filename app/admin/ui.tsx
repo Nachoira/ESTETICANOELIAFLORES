@@ -46,7 +46,7 @@ export function Badge({ e }: { e: Estado }) {
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-white shadow-[0_8px_30px_-14px_rgba(3,117,125,.28)] ring-1 ring-black/[.04] ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl bg-white shadow-[0_8px_30px_-14px_rgba(22,114,85,.28)] ring-1 ring-black/[.04] ${className}`}>{children}</div>;
 }
 
 type V = "primary" | "soft" | "ghost" | "danger" | "wsp";

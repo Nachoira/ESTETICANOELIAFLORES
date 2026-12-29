@@ -49,7 +49,7 @@ function Side({ onGo, usuario }: { onGo?: () => void; usuario: Usuario }) {
     r.push("/admin/login"); r.refresh();
   }
   return (
-    <div className="flex h-full flex-col gap-6 bg-gradient-to-b from-[#03757D] to-[#024a50] p-5">
+    <div className="flex h-full flex-col gap-6 bg-gradient-to-b from-brand to-[#024a50] p-5">
       <Link href="/admin" onClick={onGo} className="rounded-2xl bg-white p-3 shadow-lg"><img src="/logo.png" alt="Noelia Flores" className="mx-auto h-16 w-auto" /></Link>
       <Menu onGo={onGo} rol={usuario.rol} />
       <div className="mt-auto flex flex-col gap-1 border-t border-white/15 pt-4">

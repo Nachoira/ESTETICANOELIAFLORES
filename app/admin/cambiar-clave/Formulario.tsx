@@ -18,7 +18,7 @@ export default function Formulario({ obligatorio, nombre }: { obligatorio: boole
     r.push("/admin"); r.refresh();
   }
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#03757D] via-[#0a8a92] to-[#7fd0c8] p-4">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand via-[#0a8a92] to-[#7fd0c8] p-4">
       <form onSubmit={enviar} className="w-full max-w-sm rounded-3xl bg-white p-7 shadow-2xl">
         <h1 className="mb-1 text-center font-display text-3xl font-semibold text-ink">{obligatorio ? "Elegí tu clave" : "Cambiar clave"}</h1>
         <p className="mb-6 text-center text-sm text-slate-500">{obligatorio ? `Hola ${nombre.split(" ")[0]}! La clave que te dieron es temporal: elegí una propia para seguir.` : "Mínimo 10 caracteres, con letras y números."}</p>

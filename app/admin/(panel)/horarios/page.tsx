@@ -98,7 +98,7 @@ export default function Horarios() {
                 <Campo label={todo ? "Desde el día" : "Día"}><input type="date" className={inp} min={hoyAR()} value={f} onChange={(e) => setF(e.target.value)} /></Campo>
                 {todo && <Campo label="Hasta el día" hint="Vacío = un solo día"><input type="date" className={inp} min={f} value={f2} onChange={(e) => setF2(e.target.value)} /></Campo>}
               </div>
-              <label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={todo} onChange={(e) => setTodo(e.target.checked)} className="h-4 w-4 accent-[#03757D]" />Todo el día (o varios días)</label>
+              <label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={todo} onChange={(e) => setTodo(e.target.checked)} className="h-4 w-4 accent-brand" />Todo el día (o varios días)</label>
               {!todo && <div className="grid grid-cols-2 gap-3"><Campo label="Desde"><input type="time" className={inp} value={d} onChange={(e) => setD(e.target.value)} /></Campo><Campo label="Hasta"><input type="time" className={inp} value={h} onChange={(e) => setH(e.target.value)} /></Campo></div>}
               <Campo label="Motivo"><input className={inp} value={m} maxLength={120} onChange={(e) => setM(e.target.value)} placeholder="Feriado, vacaciones, capacitación…" /></Campo>
               {errB && <p role="alert" className="text-sm text-rose-700">{errB}</p>}

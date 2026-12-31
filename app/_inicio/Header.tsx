@@ -26,7 +26,7 @@ export default function Header({ items, nombre, base = "" }: { items: { id: stri
       <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${claro ? "bg-white/90 shadow-[0_8px_30px_-18px_rgba(2,91,97,.5)] backdrop-blur-md" : "bg-transparent"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
           <a href={base ? "/" : "#inicio"} aria-label={nombre} onClick={() => setAbierto(false)}>
-            <img src="/logo.png" alt={nombre} className={`h-11 w-auto transition-all duration-500 md:h-14 ${claro ? "" : "brightness-0 invert"}`} />
+            <img src="/logo.png" alt={nombre} className={`h-12 w-auto transition-all duration-500 md:h-16 ${claro ? "" : "brightness-0 invert"}`} />
           </a>
           <nav className={`hidden items-center gap-7 whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.16em] xl:flex ${claro ? "text-ink" : "text-white"}`} aria-label="Principal">
             {items.map((i) => <a key={i.id} href={`${base}#${i.id}`} className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100">{i.t}</a>)}

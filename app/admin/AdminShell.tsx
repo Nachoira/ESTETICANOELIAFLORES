@@ -49,7 +49,7 @@ function Side({ onGo, usuario }: { onGo?: () => void; usuario: Usuario }) {
     r.push("/admin/login"); r.refresh();
   }
   return (
-    <div className="flex h-full flex-col gap-6 bg-gradient-to-b from-brand to-[#024a50] p-5">
+    <div className="flex h-full flex-col gap-6 bg-gradient-to-b from-brand to-deep p-5">
       <Link href="/admin" onClick={onGo} className="rounded-2xl bg-white p-3 shadow-lg"><img src="/logo.png" alt="Noelia Flores" className="mx-auto h-16 w-auto" /></Link>
       <Menu onGo={onGo} rol={usuario.rol} />
       <div className="mt-auto flex flex-col gap-1 border-t border-white/15 pt-4">
@@ -68,7 +68,7 @@ export default function AdminShell({ children, usuario }: { children: React.Reac
   return (
     <AvisoProvider>
       <RealProvider>
-      <div className="min-h-screen bg-[#eef6f6]">
+      <div className="min-h-screen bg-mint-soft">
         <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block"><Side usuario={usuario} /></aside>
         <header className="sticky top-0 z-30 flex items-center justify-between bg-white/90 px-4 py-3 shadow-sm backdrop-blur lg:hidden">
           <img src="/logo.png" alt="Noelia Flores" className="h-9 w-auto" />

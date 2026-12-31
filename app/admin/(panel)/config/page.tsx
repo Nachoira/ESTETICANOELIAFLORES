@@ -5,7 +5,7 @@ import { llamar, useDatos } from "../../datos";
 import { Btn, Campo, Card, Titulo, inp, peso } from "../../ui";
 
 interface Cfg {
-  negocio: { nombre: string; whatsapp: string; direccion: string; horarios: string; instagram: string; facebook: string; mapa: string; sobre: string; cargo: string; presentacion: string; foto: string; resenasUrl: string };
+  negocio: { nombre: string; whatsapp: string; whatsappServidor?: boolean; direccion: string; horarios: string; instagram: string; facebook: string; mapa: string; sobre: string; cargo: string; presentacion: string; foto: string; resenasUrl: string };
   transferencia: { alias: string; cbu: string; titular: string; sena_monto: number | null };
   agenda: { intervalo_min: number; anticipacion_horas: number; dias_hacia_adelante: number };
   plantillas: Record<string, string>;
@@ -60,7 +60,7 @@ export default function Config() {
         <Card className="space-y-4 p-5">
           <h2 className="font-display text-2xl font-semibold">Centro</h2>
           <Campo label="Nombre"><input className={inp} value={c.negocio.nombre} maxLength={80} onChange={(e) => set((p) => ({ ...p, negocio: { ...p.negocio, nombre: e.target.value } }))} /></Campo>
-          <Campo label="WhatsApp del centro" hint="Con código de área, sin 0 ni 15 (ej. 3811234567). A este número llegan los pedidos de turno."><input className={inp} inputMode="tel" value={wsp} onChange={(e) => { setWsp(e.target.value); setSucio(true); }} /></Campo>
+          <Campo label="WhatsApp del centro" hint={c.negocio.whatsappServidor ? "Este número está configurado en el servidor y se usa para los pedidos de turno." : "Con código de área, sin 0 ni 15 (ej. 3811234567). A este número llegan los pedidos de turno."}><input className={inp} inputMode="tel" disabled={!!c.negocio.whatsappServidor} value={wsp} onChange={(e) => { setWsp(e.target.value); setSucio(true); }} /></Campo>
         </Card>
         <Card className="space-y-4 p-5">
           <h2 className="font-display text-2xl font-semibold">Transferencia y seña</h2>

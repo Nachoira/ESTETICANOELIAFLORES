@@ -62,7 +62,7 @@ export default async function ServicioPagina({ params }: { params: { slug: strin
             </Reveal>
             <Reveal from="up" delay={300}>
               <div className="mt-9 hidden flex-col gap-3 sm:flex sm:flex-row">
-                <ReservarBoton servicio={opcion} className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-10 py-4 text-sm font-semibold uppercase tracking-[0.18em] shadow-[0_18px_40px_-14px_rgba(47,168,119,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-dark" />
+                <ReservarBoton servicio={opcion} className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-10 py-4 text-sm font-semibold uppercase tracking-[0.18em] shadow-[0_18px_40px_-14px_rgba(33,150,136,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-dark" />
                 {wa && <a href={`${wa}?text=${encodeURIComponent(`Hola! Quisiera consultar por ${s.nombre}.`)}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/60 px-10 py-4 text-sm font-semibold uppercase tracking-[0.18em] transition-all hover:bg-white hover:text-brand-dark"><IcoWsp className="h-5 w-5" />Consultar</a>}
               </div>
             </Reveal>

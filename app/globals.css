@@ -4,14 +4,14 @@
 
 /* ─── PALETA DE LA MARCA ─── Para cambiar el color de todo el sitio, editá solo estos valores (R G B). ─── */
 :root {
-  --deep: 10 46 36;          /* verde más oscuro: fondos oscuros, pie */
-  --brand-dark: 15 74 58;    /* verde oscuro */
-  --brand: 22 114 85;        /* verde principal: botones, títulos, detalles */
-  --accent: 47 168 119;      /* verde claro de los botones destacados */
-  --accent-dark: 37 145 95;  /* el mismo, al pasar el mouse */
-  --accent-light: 143 227 189; /* detalles claros sobre fondo oscuro */
-  --mint: 228 244 236;       /* fondo suave */
-  --mint-soft: 242 250 246;  /* fondo muy suave de secciones */
+  --deep: 10 54 51;          /* verde azulado más oscuro: fondos oscuros, pie */
+  --brand-dark: 20 91 84;    /* verde oscuro */
+  --brand: 31 128 117;        /* verde principal: botones, títulos, detalles */
+  --accent: 33 150 136;      /* verde claro de los botones destacados */
+  --accent-dark: 26 125 113;  /* el mismo, al pasar el mouse */
+  --accent-light: 127 220 206; /* detalles claros sobre fondo oscuro */
+  --mint: 226 244 241;       /* fondo suave */
+  --mint-soft: 241 250 248;  /* fondo muy suave de secciones */
 }
 
 
@@ -19,7 +19,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; touch-action: pa
 /* iOS hace zoom al enfocar campos con letra menor a 16px */
 input, select, textarea { font-size: 16px !important; }
 html, body { overflow-x: clip; }
-body { background: linear-gradient(180deg, #f6fbfb 0%, #ffffff 40%); color: #0F2233; }
+body { background: linear-gradient(180deg, rgb(var(--mint-soft)) 0%, #ffffff 40%); color: #0F2233; }
 :focus-visible { outline: 3px solid rgb(var(--brand)); outline-offset: 2px; }
 .hero-img { animation: heroIn 1.2s ease-out both; }
 @keyframes heroIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
@@ -30,7 +30,7 @@ body { background: linear-gradient(180deg, #f6fbfb 0%, #ffffff 40%); color: #0F2
 .rv.in { opacity: 1; transform: none; }
 .hero-rv { transition-delay: 1900ms !important; }
 .intro-skip .hero-rv { transition-delay: 0ms !important; }
-.intro { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: linear-gradient(180deg, #f6fbfb, #fff); transition: transform .9s cubic-bezier(.7,0,.2,1); }
+.intro { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: linear-gradient(180deg, rgb(var(--mint-soft)), #fff); transition: transform .9s cubic-bezier(.7,0,.2,1); }
 .intro-leave { transform: translateY(-100%); }
 .intro-logo { width: min(72vw, 300px); height: auto; animation: logoIn 1.3s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes logoIn { from { opacity: 0; transform: translateY(16px) scale(.94); } to { opacity: 1; transform: none; } }

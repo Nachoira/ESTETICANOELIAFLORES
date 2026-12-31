@@ -33,7 +33,7 @@ export default function Cuentas() {
         {lista.map((c) => (
           <div key={c.id} className="flex flex-wrap items-center gap-3 p-4 transition hover:bg-mint/40">
             <button onClick={() => setVer(c.id)} className="flex min-w-[180px] flex-1 items-center gap-3 text-left">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-[#7fd0c8] font-display font-semibold text-white">{iniciales(c.nombre)}</div>
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-accent-light font-display font-semibold text-white">{iniciales(c.nombre)}</div>
               <div className="min-w-0">
                 <div className="truncate font-semibold text-ink">{c.nombre}</div>
                 <div className="text-xs text-slate-500">Servicios {peso(c.cargos)} · Pagado {peso(c.pagos)}</div>

@@ -23,7 +23,7 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand via-[#0a8a92] to-[#7fd0c8] p-4">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand via-accent to-accent-light p-4">
       <form onSubmit={enviar} className="w-full max-w-sm rounded-3xl bg-white p-7 shadow-2xl" style={{ animation: "fadeUp .5s ease-out" }}>
         <img src="/logo.png" alt="Noelia Flores" className="mx-auto mb-5 h-16 w-auto" />
         <h1 className="mb-1 text-center font-display text-3xl font-semibold text-ink">Panel de gestión</h1>

@@ -52,7 +52,7 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
 type V = "primary" | "soft" | "ghost" | "danger" | "wsp";
 const VAR: Record<V, string> = {
   primary: "bg-brand text-white hover:bg-brand-dark hover:shadow-soft",
-  soft: "bg-mint text-brand-dark hover:bg-[#d5eeec]",
+  soft: "bg-mint text-brand-dark hover:bg-accent-light/40",
   ghost: "bg-white text-ink ring-1 ring-black/10 hover:bg-slate-50",
   danger: "bg-rose-50 text-rose-700 hover:bg-rose-100",
   wsp: "bg-[#25D366] text-white hover:bg-[#1fb957] hover:shadow-lg",

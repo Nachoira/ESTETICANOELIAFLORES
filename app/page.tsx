@@ -51,7 +51,7 @@ export default async function Home() {
               <Reveal from="up" delay={240}><p className="mx-auto mt-6 max-w-xl text-base text-white/85 sm:text-lg md:mx-0">{resumen}. Elegí tu servicio, el día y el horario, y reservá online en minutos.</p></Reveal>
               <Reveal from="up" delay={360}>
                 <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center md:justify-start">
-                  <Link href="/turnos" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-9 py-4 text-sm font-semibold uppercase tracking-[0.18em] shadow-[0_18px_40px_-14px_rgba(47,168,119,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-dark">Reservar turno <IcoFlecha className="h-4 w-4" /></Link>
+                  <Link href="/turnos" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-9 py-4 text-sm font-semibold uppercase tracking-[0.18em] shadow-[0_18px_40px_-14px_rgba(33,150,136,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-dark">Reservar turno <IcoFlecha className="h-4 w-4" /></Link>
                   <a href="#servicios" className="inline-flex items-center justify-center rounded-full border border-white/60 px-9 py-4 text-sm font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:bg-white hover:text-brand-dark">Ver servicios</a>
                 </div>
               </Reveal>
@@ -293,7 +293,7 @@ export default async function Home() {
             <Reveal from="up" delay={200}><p className="mx-auto mt-5 max-w-xl text-lg text-white/80">Reservá online en minutos o escribinos por WhatsApp y te ayudamos a elegir.</p></Reveal>
             <Reveal from="up" delay={300}>
               <div className="mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row">
-                <Link href="/turnos" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-10 py-4 text-sm font-semibold uppercase tracking-[0.18em] shadow-[0_18px_40px_-14px_rgba(47,168,119,.9)] transition-all hover:-translate-y-0.5 hover:bg-accent-dark">Reservar turno <IcoFlecha className="h-4 w-4" /></Link>
+                <Link href="/turnos" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-10 py-4 text-sm font-semibold uppercase tracking-[0.18em] shadow-[0_18px_40px_-14px_rgba(33,150,136,.9)] transition-all hover:-translate-y-0.5 hover:bg-accent-dark">Reservar turno <IcoFlecha className="h-4 w-4" /></Link>
                 {wa && <a href={`${wa}?text=${encodeURIComponent("Hola! Quisiera consultar por un turno.")}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-10 py-4 text-sm font-semibold uppercase tracking-[0.18em] transition-all hover:-translate-y-0.5 hover:bg-[#1fb957]"><IcoWsp className="h-5 w-5" />Escribinos</a>}
               </div>
               {(negocio.instagram || negocio.facebook) && (

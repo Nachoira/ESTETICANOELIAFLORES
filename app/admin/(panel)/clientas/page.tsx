@@ -52,7 +52,7 @@ export default function Clientas() {
         {lista.map((c) => (
           <button key={c.id} onClick={() => setSel(c.id)} className="text-left">
             <Card className="flex items-center gap-4 p-4 transition-all hover:-translate-y-0.5 hover:shadow-lift">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-[#7fd0c8] font-display text-lg font-semibold text-white">{iniciales(c.nombre)}</div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-accent-light font-display text-lg font-semibold text-white">{iniciales(c.nombre)}</div>
               <div className="min-w-0 flex-1">
                 <div className="truncate font-semibold text-ink">{c.nombre}</div>
                 <div className="text-xs text-slate-500">{telBonito(c.telefono)} · {c.visitas} {c.visitas === 1 ? "visita" : "visitas"}{c.ultima ? ` · última ${fechaCorta(c.ultima)}` : ""}</div>

@@ -1,3 +1,4 @@
+import { whatsappDelNegocio } from "@/lib/negocio-wsp";
 import { query, tx, HORARIO_OCUPADO } from "@/lib/db";
 import { aInstante, calcularDias, cargarContexto, fechasConsultables } from "@/lib/agenda";
 import { ipDe, limitar, mismoOrigen } from "@/lib/auth";
@@ -81,7 +82,7 @@ export async function POST(req: Request) {
     const mensaje = armarMensaje(plantilla.rows[0]?.texto ?? "Hola, soy {nombre}. Quiero un turno de {servicio} el {fecha} a las {hora}.", {
       nombre: turno.nombre, servicio: turno.servicio, fecha: fechaLarga(fecha), hora,
     });
-    const wa = String(conf.negocio?.whatsapp ?? "").replace(/\D/g, "");
+    const wa = whatsappDelNegocio(conf.negocio?.whatsapp);
     return Response.json(
       {
         turno: { id: turno.id, servicio: turno.servicio, fecha, fechaLarga: fechaLarga(fecha), hora },

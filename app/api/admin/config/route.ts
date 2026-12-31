@@ -1,3 +1,4 @@
+import { whatsappDelNegocio, wspFijadoPorServidor } from "@/lib/negocio-wsp";
 import { query, tx } from "@/lib/db";
 import { auditar, exigir, ipDe } from "@/lib/auth";
 import { HttpError, entero, leer, proteger, texto, textoOpc } from "@/lib/api";
@@ -17,7 +18,7 @@ export async function GET(req: Request) {
   const v = Object.fromEntries(c.rows.map((x) => [x.clave, x.valor])) as Record<string, any>;
   return Response.json({
     negocio: {
-      nombre: v.negocio?.nombre ?? "", whatsapp: v.negocio?.whatsapp ?? "", direccion: v.negocio?.direccion ?? "", horarios: v.negocio?.horarios ?? "",
+      nombre: v.negocio?.nombre ?? "", whatsapp: whatsappDelNegocio(v.negocio?.whatsapp), whatsappServidor: wspFijadoPorServidor(), direccion: v.negocio?.direccion ?? "", horarios: v.negocio?.horarios ?? "",
       instagram: v.negocio?.instagram ?? "", facebook: v.negocio?.facebook ?? "", mapa: v.negocio?.mapa ?? "", sobre: v.negocio?.sobre ?? "",
       cargo: v.negocio?.cargo ?? "", presentacion: v.negocio?.presentacion ?? "", foto: v.negocio?.foto ?? "", resenasUrl: v.negocio?.resenasUrl ?? "",
     },
@@ -44,7 +45,8 @@ export async function PUT(req: Request) {
     const pl = b.plantillas as Record<string, unknown> | undefined;
 
     const nOut = negocio && (() => {
-      const w = String(negocio.whatsapp ?? "").trim();
+      // Si el número viene del servidor (WHATSAPP_NEGOCIO), no se guarda nada en la base.
+      const w = wspFijadoPorServidor() ? "" : String(negocio.whatsapp ?? "").trim();
       let whatsapp = "";
       if (w) {
         const n = normalizarTelefono(w);

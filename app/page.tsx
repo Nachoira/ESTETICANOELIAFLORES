@@ -145,7 +145,7 @@ export default async function Home() {
                 <div className="relative aspect-[4/5] max-h-[62svh] w-full overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-gradient-to-br from-deep via-brand-dark to-brand shadow-lift sm:max-h-none">
                   {negocio.foto
                     ? <img src={negocio.foto} alt="Noelia Flores" loading="lazy" className="h-full w-full object-cover" />
-                    : <div className="grid h-full place-items-center"><img src="/logo.png" alt="Noelia Flores" className="w-44 brightness-0 invert sm:w-56" /></div>}
+                    : <div className="grid h-full place-items-center"><img src="/logo-redondo.png" alt="Noelia Flores" className="w-36 rounded-full shadow-2xl sm:w-48" /></div>}
                 </div>
               </div>
             </Reveal>
@@ -288,7 +288,7 @@ export default async function Home() {
         {/* ───────── CONTACTO ───────── */}
         <section id="contacto" className="snap-sec flex flex-col bg-gradient-to-br from-deep via-brand-dark to-brand text-white">
           <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 py-24 text-center md:px-8">
-            <Reveal from="up"><img src="/logo.png" alt="" className="mx-auto h-20 w-auto brightness-0 invert md:h-24" /></Reveal>
+            <Reveal from="up"><img src="/logo-redondo.png" alt="" className="mx-auto h-24 w-24 rounded-full shadow-xl md:h-28 md:w-28" /></Reveal>
             <Reveal from="up" delay={100}><h2 className={`${h2} mt-8`}>¿Lista para tu turno?</h2></Reveal>
             <Reveal from="up" delay={200}><p className="mx-auto mt-5 max-w-xl text-lg text-white/80">Reservá online en minutos o escribinos por WhatsApp y te ayudamos a elegir.</p></Reveal>
             <Reveal from="up" delay={300}>

@@ -25,7 +25,7 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand via-accent to-accent-light p-4">
       <form onSubmit={enviar} className="w-full max-w-sm rounded-3xl bg-white p-7 shadow-2xl" style={{ animation: "fadeUp .5s ease-out" }}>
-        <img src="/logo.png" alt="Noelia Flores" className="mx-auto mb-5 h-16 w-auto" />
+        <img src="/logo-redondo.png" alt="Noelia Flores" className="mx-auto mb-5 h-20 w-20 rounded-full shadow-md" />
         <h1 className="mb-1 text-center font-display text-3xl font-semibold text-ink">Panel de gestión</h1>
         <p className="mb-6 text-center text-sm text-slate-500">Ingresá para ver tus turnos</p>
         <div className="space-y-4">

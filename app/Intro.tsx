@@ -21,7 +21,7 @@ export default function Intro() {
   if (phase === "gone") return null;
   return (
     <div className={`intro ${phase === "leave" ? "intro-leave" : ""}`} aria-hidden="true">
-      <img className="intro-logo" src="/logo.png" alt="" />
+      <img className="intro-logo" src="/logo-redondo.png" alt="" />
     </div>
   );
 }

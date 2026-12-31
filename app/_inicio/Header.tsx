@@ -26,7 +26,7 @@ export default function Header({ items, nombre, base = "" }: { items: { id: stri
       <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${claro ? "bg-white/90 shadow-[0_8px_30px_-18px_rgba(2,91,97,.5)] backdrop-blur-md" : "bg-transparent"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
           <a href={base ? "/" : "#inicio"} aria-label={nombre} onClick={() => setAbierto(false)}>
-            <img src="/logo.png" alt={nombre} className={`h-12 w-auto transition-all duration-500 md:h-16 ${claro ? "" : "brightness-0 invert"}`} />
+            <img src="/logo-redondo.png" alt={nombre} className="h-14 w-14 rounded-full shadow-md transition-all duration-500 md:h-16 md:w-16" />
           </a>
           <nav className={`hidden items-center gap-7 whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.16em] xl:flex ${claro ? "text-ink" : "text-white"}`} aria-label="Principal">
             {items.map((i) => <a key={i.id} href={`${base}#${i.id}`} className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100">{i.t}</a>)}
@@ -40,7 +40,7 @@ export default function Header({ items, nombre, base = "" }: { items: { id: stri
       {abierto && (
         <div role="dialog" aria-modal="true" aria-label="Menú" className="fixed inset-0 z-50 flex flex-col bg-deep px-7 pb-10 pt-4 text-white" style={{ animation: "fadeUp .25s ease-out" }}>
           <div className="flex items-center justify-between">
-            <img src="/logo.png" alt="" className="h-11 w-auto brightness-0 invert" />
+            <img src="/logo-redondo.png" alt="" className="h-14 w-14 rounded-full" />
             <button onClick={() => setAbierto(false)} aria-label="Cerrar menú" className="grid h-11 w-11 place-items-center rounded-full"><IcoCerrar className="h-7 w-7" /></button>
           </div>
           <nav className="mt-10 flex flex-1 flex-col justify-center gap-2" aria-label="Móvil">

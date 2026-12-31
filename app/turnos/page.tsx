@@ -23,7 +23,7 @@ export default async function TurnosPage() {
     <main className="min-h-screen">
       <header className="border-b border-slate-200 bg-white/90 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-5 py-3">
-          <a href="/" aria-label="Volver al inicio"><img src="/logo.png" alt="Noelia Flores Centro de Estética" className="h-12 w-auto" /></a>
+          <a href="/" aria-label="Volver al inicio"><img src="/logo-redondo.png" alt="Noelia Flores Centro de Estética" className="h-12 w-12 rounded-full" /></a>
           <a href="/" className="text-sm text-slate-600 hover:text-brand">Volver al inicio</a>
         </div>
       </header>

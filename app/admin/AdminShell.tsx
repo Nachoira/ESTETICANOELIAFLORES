@@ -50,7 +50,7 @@ function Side({ onGo, usuario }: { onGo?: () => void; usuario: Usuario }) {
   }
   return (
     <div className="flex h-full flex-col gap-6 bg-gradient-to-b from-brand to-deep p-5">
-      <Link href="/admin" onClick={onGo} className="rounded-2xl bg-white p-3 shadow-lg"><img src="/logo.png" alt="Noelia Flores" className="mx-auto h-16 w-auto" /></Link>
+      <Link href="/admin" onClick={onGo} className="block"><img src="/logo-redondo.png" alt="Noelia Flores" className="mx-auto h-24 w-24 rounded-full shadow-lg" /></Link>
       <Menu onGo={onGo} rol={usuario.rol} />
       <div className="mt-auto flex flex-col gap-1 border-t border-white/15 pt-4">
         <Link href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm text-white/80 hover:bg-white/10"><Icon n="globo" />Ver la web</Link>
@@ -71,7 +71,7 @@ export default function AdminShell({ children, usuario }: { children: React.Reac
       <div className="min-h-screen bg-mint-soft">
         <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block"><Side usuario={usuario} /></aside>
         <header className="sticky top-0 z-30 flex items-center justify-between bg-white/90 px-4 py-3 shadow-sm backdrop-blur lg:hidden">
-          <img src="/logo.png" alt="Noelia Flores" className="h-9 w-auto" />
+          <img src="/logo-redondo.png" alt="Noelia Flores" className="h-10 w-10 rounded-full" />
           <button onClick={() => setAbierto(true)} className="rounded-xl bg-mint p-2.5 text-brand-dark" aria-label="Menú"><Icon n="menu" /></button>
         </header>
         {abierto && (
